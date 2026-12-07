@@ -11,14 +11,12 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-your-real-key-here')
 DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = [
-    'viona.azurewebsites.net',
-    'viona.com',
-    'www.viona.com',
     'localhost',
     '127.0.0.1',
-    '.onrender.com',
-    'oviu-production.up.railway.app',
-
+    '.railway.app',
+    'oviustore.com',
+    'www.oviustore.com',
+    'api.oviustore.com',
 ]
 
 # ========== APPS ==========
@@ -178,10 +176,12 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # ========== STATIC & MEDIA FILES ==========
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+STATICFILES_DIRS = [BASE_DIR / 'static'] if (BASE_DIR / 'static').exists() else []
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
@@ -215,6 +215,8 @@ CORS_ALLOW_HEADERS = (
 CSRF_TRUSTED_ORIGINS = [
     "https://viona.azurewebsites.net",
     "https://www.viona.com",
+    "https://oviu-production-eb22a094.up.railway.app",
+    "https://api.oviustore.com",
 
     # Vercel
     "https://oviu.vercel.app",
